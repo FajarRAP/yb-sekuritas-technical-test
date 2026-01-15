@@ -9,7 +9,7 @@ class FixtureReader extends Equatable {
   final String domain;
 
   String dataSource(String json) =>
-      File('$path/$domain/datasources/$json').readAsStringSync();
+      File('$path/$domain/data_sources/$json').readAsStringSync();
   String model(String json) =>
       File('$path/$domain/models/$json').readAsStringSync();
 
