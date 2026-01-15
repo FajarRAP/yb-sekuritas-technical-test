@@ -40,8 +40,12 @@ class AuthRemoteDataSourceImpl
   }
 
   @override
-  Future<String> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<String> logout() async {
+    return await handleJsonReader(() async {
+      final response = await jsonReader.read('assets/json/logout.json');
+      final data = jsonDecode(response);
+
+      return data['message'];
+    });
   }
 }

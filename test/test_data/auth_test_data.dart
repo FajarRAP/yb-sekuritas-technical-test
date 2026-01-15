@@ -28,3 +28,5 @@ const tRegisterUseCaseParams = RegisterUseCaseParams(
   confirmPassword: 'password',
 );
 const tRegisterSuccess = 'Register successful';
+
+const tLogoutSuccess = 'User logged out successfully.';

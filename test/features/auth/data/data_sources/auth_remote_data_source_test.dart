@@ -87,4 +87,37 @@ void main() {
       },
     );
   });
+
+  group('logout remote data sources test', () {
+    const reader = FixtureReader(domain: 'auth');
+    const resultMatcher = tLogoutSuccess;
+
+    test('should return String when request status code is 200', () async {
+      // arrange
+      final jsonString = reader.dataSource('logout.json');
+      when(
+        () => mockJsonReader.read(any()),
+      ).thenAnswer((_) async => jsonString);
+
+      // act
+      final result = await dataSource.logout();
+
+      // assert
+      expect(result, resultMatcher);
+    });
+
+    test(
+      'should throw InternalException when an unexpected error occurs',
+      () async {
+        // arrange
+        when(() => mockJsonReader.read(any())).thenThrow(tInternalException);
+
+        // act
+        final result = dataSource.logout();
+
+        // assert
+        await expectLater(result, throwsA(isA<InternalException>()));
+      },
+    );
+  });
 }
