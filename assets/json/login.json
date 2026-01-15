@@ -1,0 +1,13 @@
+{
+    "status": "success",
+    "message": "Login successful",
+    "data": {
+        "user": {
+            "id": 1,
+            "name": "Fajar",
+            "email": "fajar@example.com"
+        },
+        "access_token": "access_token_value",
+        "refresh_token": "refresh_token_value"
+    }
+}
