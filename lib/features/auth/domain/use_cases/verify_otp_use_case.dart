@@ -11,9 +11,8 @@ class VerifyOtpUseCase implements UseCase<String, VerifyOtpUseCaseParams> {
   final AuthRepository authRepository;
 
   @override
-  Future<Either<Failure, String>> execute(VerifyOtpUseCaseParams params) {
-    // TODO: implement execute
-    throw UnimplementedError();
+  Future<Either<Failure, String>> execute(VerifyOtpUseCaseParams params) async {
+    return await authRepository.verifyOtp(params);
   }
 }
 

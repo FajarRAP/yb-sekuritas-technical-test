@@ -12,8 +12,7 @@ class SendOtpUseCase implements UseCase<String, SendOtpUseCaseParams> {
 
   @override
   Future<Either<Failure, String>> execute(SendOtpUseCaseParams params) async {
-    // TODO: implement execute
-    throw UnimplementedError();
+    return await authRepository.sendOtp(params);
   }
 }
 
