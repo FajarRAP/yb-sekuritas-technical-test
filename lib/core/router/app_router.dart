@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/cubit/login/login_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../service_locator.dart';
@@ -17,10 +18,10 @@ class AppRouter {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/login',
     routes: [
-      GoRoute(
+      _buildRouteWithCubit<LoginCubit>(
         path: '/login',
         name: Routes.login,
-        builder: (context, state) => const LoginPage(),
+        child: (state) => const LoginPage(),
       ),
       GoRoute(
         path: '/register',
