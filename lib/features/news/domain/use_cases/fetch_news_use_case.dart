@@ -16,8 +16,7 @@ class FetchNewsUseCase
   Future<Either<Failure, List<NewsEntity>>> execute(
     FetchNewsUseCaseParams params,
   ) async {
-    // TODO: implement execute
-    throw UnimplementedError();
+    return await newsRepository.fetchNews(params);
   }
 }
 
