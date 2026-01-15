@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
 final inputDecorationTheme = InputDecorationTheme(
-  border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+  border: OutlineInputBorder(borderRadius: .circular(6)),
   contentPadding: const .all(10),
 );
