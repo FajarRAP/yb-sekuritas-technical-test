@@ -1,0 +1,80 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:yb_sekuritas_technical_test/features/auth/data/repositories/auth_repository_impl.dart';
+
+import '../../../../mocks/mocks.dart';
+import '../../../../test_data/auth_test_data.dart';
+import '../../../../test_data/test_data.dart';
+
+void main() {
+  late AuthRepositoryImpl authRepositoryImpl;
+  late MockAuthLocalDataSource mockAuthLocalDataSource;
+  late MockAuthRemoteDataSource mockAuthRemoteDataSource;
+
+  setUp(() {
+    mockAuthLocalDataSource = MockAuthLocalDataSource();
+    mockAuthRemoteDataSource = MockAuthRemoteDataSource();
+    authRepositoryImpl = AuthRepositoryImpl(
+      authLocalDataSource: mockAuthLocalDataSource,
+      authRemoteDataSource: mockAuthRemoteDataSource,
+    );
+  });
+
+  group('login repository test', () {
+    const params = tLoginUseCaseParams;
+    final resultMatcher = tLoginSuccess.user.toEntity();
+
+    test(
+      'should return Right(UserEntity) when remote call is successful',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.login(params),
+        ).thenAnswer((_) async => tLoginSuccess);
+        when(
+          () => mockAuthLocalDataSource.cacheTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          ),
+        ).thenAnswer((_) async => {});
+
+        // act
+        final result = await authRepositoryImpl.login(params);
+
+        // assert
+        expect(result, Right(resultMatcher));
+        verify(() => mockAuthRemoteDataSource.login(params));
+        verify(
+          () => mockAuthLocalDataSource.cacheTokens(
+            accessToken: tLoginSuccess.accessToken,
+            refreshToken: tLoginSuccess.refreshToken,
+          ),
+        );
+      },
+    );
+
+    test(
+      'should return Left(Failure) when data source throws InternalException',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.login(params),
+        ).thenThrow(tInternalException);
+
+        // act
+        final result = await authRepositoryImpl.login(params);
+
+        // assert
+        expect(result, const Left(tFailure));
+        verify(() => mockAuthRemoteDataSource.login(params));
+        verifyNever(
+          () => mockAuthLocalDataSource.cacheTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          ),
+        );
+      },
+    );
+  });
+}
