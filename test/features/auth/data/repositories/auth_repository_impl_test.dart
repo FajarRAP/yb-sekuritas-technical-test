@@ -162,7 +162,7 @@ void main() {
 
   group('send otp repository test', () {
     const params = tSendOtpUseCaseParams;
-    const resultMatcher = tLogoutSuccess;
+    const resultMatcher = tSendOtpSuccess;
 
     test(
       'should return Right(String) when remote call is successful',
