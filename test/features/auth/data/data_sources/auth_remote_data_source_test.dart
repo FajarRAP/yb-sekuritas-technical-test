@@ -22,19 +22,22 @@ void main() {
     const params = tLoginUseCaseParams;
     const resultMatcher = tLoginSuccess;
 
-    test('should return UserEntity when request status code is 200', () async {
-      // arrange
-      final jsonString = reader.dataSource('login.json');
-      when(
-        () => mockJsonReader.read(any()),
-      ).thenAnswer((_) async => jsonString);
+    test(
+      'should return LoginResponseModel when request status code is 200',
+      () async {
+        // arrange
+        final jsonString = reader.dataSource('login.json');
+        when(
+          () => mockJsonReader.read(any()),
+        ).thenAnswer((_) async => jsonString);
 
-      // act
-      final result = await dataSource.login(params);
+        // act
+        final result = await dataSource.login(params);
 
-      // assert
-      expect(result, resultMatcher);
-    });
+        // assert
+        expect(result, resultMatcher);
+      },
+    );
 
     test(
       'should throw InternalException when an unexpected error occurs',
