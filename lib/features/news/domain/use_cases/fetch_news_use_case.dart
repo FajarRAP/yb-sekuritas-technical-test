@@ -23,14 +23,16 @@ class FetchNewsUseCase
 class FetchNewsUseCaseParams extends Equatable {
   const FetchNewsUseCaseParams({
     required this.category,
+    this.countryCode = 'us',
     required this.search,
     required this.paginate,
   });
 
   final String category;
+  final String countryCode;
   final SearchParams search;
   final PaginateParams paginate;
 
   @override
-  List<Object?> get props => [category, search, paginate];
+  List<Object?> get props => [category, countryCode, search, paginate];
 }
