@@ -30,14 +30,18 @@ class AuthRemoteDataSourceImpl
   }
 
   @override
-  Future<String> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<String> register(RegisterUseCaseParams params) async {
+    return await handleJsonReader(() async {
+      final response = await jsonReader.read('assets/json/register.json');
+      final data = jsonDecode(response);
+
+      return data['message'];
+    });
   }
 
   @override
-  Future<String> register(RegisterUseCaseParams params) {
-    // TODO: implement register
+  Future<String> logout() {
+    // TODO: implement logout
     throw UnimplementedError();
   }
 }

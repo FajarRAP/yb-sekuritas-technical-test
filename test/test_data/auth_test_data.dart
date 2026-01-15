@@ -2,6 +2,7 @@ import 'package:yb_sekuritas_technical_test/features/auth/data/model/login_respo
 import 'package:yb_sekuritas_technical_test/features/auth/data/model/user_model.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/entities/user_entity.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/login_use_case.dart';
+import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/register_use_case.dart';
 
 const tUserEntity = UserEntity(
   id: 1,
@@ -19,3 +20,11 @@ const tLoginSuccess = LoginResponseModel(
   accessToken: 'access_token_value',
   refreshToken: 'refresh_token_value',
 );
+
+const tRegisterUseCaseParams = RegisterUseCaseParams(
+  fullname: 'Fajar',
+  email: 'fajar@example.com',
+  password: 'password',
+  confirmPassword: 'password',
+);
+const tRegisterSuccess = 'Register successful';
