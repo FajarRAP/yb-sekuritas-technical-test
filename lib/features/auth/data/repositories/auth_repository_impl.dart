@@ -32,14 +32,17 @@ class AuthRepositoryImpl with RepositoryHandlerMixin implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, String>> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<Either<Failure, String>> register(RegisterUseCaseParams params) async {
+    return await handleRepositoryRequest(() async {
+      final result = await authRemoteDataSource.register(params);
+
+      return result;
+    });
   }
 
   @override
-  Future<Either<Failure, String>> register(RegisterUseCaseParams params) {
-    // TODO: implement register
+  Future<Either<Failure, String>> logout() {
+    // TODO: implement logout
     throw UnimplementedError();
   }
 }

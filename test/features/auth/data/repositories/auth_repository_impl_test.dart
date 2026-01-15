@@ -77,4 +77,43 @@ void main() {
       },
     );
   });
+
+  group('register repository test', () {
+    const params = tRegisterUseCaseParams;
+    const resultMatcher = tRegisterSuccess;
+
+    test(
+      'should return Right(String) when remote call is successful',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.register(params),
+        ).thenAnswer((_) async => tRegisterSuccess);
+
+        // act
+        final result = await authRepositoryImpl.register(params);
+
+        // assert
+        expect(result, const Right(resultMatcher));
+        verify(() => mockAuthRemoteDataSource.register(params));
+      },
+    );
+
+    test(
+      'should return Left(Failure) when data source throws InternalException',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.register(params),
+        ).thenThrow(tInternalException);
+
+        // act
+        final result = await authRepositoryImpl.register(params);
+
+        // assert
+        expect(result, const Left(tFailure));
+        verify(() => mockAuthRemoteDataSource.register(params));
+      },
+    );
+  });
 }
