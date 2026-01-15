@@ -1,9 +1,43 @@
-import '../../domain/entities/user_entity.dart';
+import 'dart:convert';
+
+import '../../../../core/utils/json_reader.dart';
+import '../../../../core/utils/json_reader_handler_mixin.dart';
 import '../../domain/use_cases/login_use_case.dart';
 import '../../domain/use_cases/register_use_case.dart';
+import '../model/login_response_model.dart';
 
 abstract interface class AuthRemoteDataSource {
-  Future<UserEntity> login(LoginUseCaseParams params);
+  Future<LoginResponseModel> login(LoginUseCaseParams params);
   Future<String> register(RegisterUseCaseParams params);
   Future<String> logout();
+}
+
+class AuthRemoteDataSourceImpl
+    with JsonReaderHandlerMixin
+    implements AuthRemoteDataSource {
+  const AuthRemoteDataSourceImpl({required this.jsonReader});
+
+  final JsonReader jsonReader;
+
+  @override
+  Future<LoginResponseModel> login(LoginUseCaseParams params) async {
+    return await handleJsonReader(() async {
+      final response = await jsonReader.read('assets/json/login.json');
+      final data = jsonDecode(response);
+
+      return LoginResponseModel.fromJson(data['data']);
+    });
+  }
+
+  @override
+  Future<String> logout() {
+    // TODO: implement logout
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> register(RegisterUseCaseParams params) {
+    // TODO: implement register
+    throw UnimplementedError();
+  }
 }
