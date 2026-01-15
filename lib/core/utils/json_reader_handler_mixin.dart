@@ -7,6 +7,8 @@ mixin JsonReaderHandlerMixin {
 
       return result;
     } catch (e) {
+      if (e is ServerException) rethrow;
+      if (e is NetworkException) rethrow;
       throw InternalException(message: '$e');
     }
   }
