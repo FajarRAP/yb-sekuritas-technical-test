@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:yb_sekuritas_technical_test/core/errors/exceptions.dart';
 import 'package:yb_sekuritas_technical_test/core/errors/failure.dart';
 
@@ -33,3 +34,6 @@ const tCacheException = CacheException(
   message: 'Cache Error Occured',
   code: 500,
 );
+
+Response tDioResponse<T>(T data) =>
+    Response(requestOptions: RequestOptions(), data: data, statusCode: 200);
