@@ -4,12 +4,16 @@ import '../../../../core/utils/json_reader.dart';
 import '../../../../core/utils/json_reader_handler_mixin.dart';
 import '../../domain/use_cases/login_use_case.dart';
 import '../../domain/use_cases/register_use_case.dart';
+import '../../domain/use_cases/send_otp_use_case.dart';
+import '../../domain/use_cases/verify_otp_use_case.dart';
 import '../model/login_response_model.dart';
 
 abstract interface class AuthRemoteDataSource {
   Future<LoginResponseModel> login(LoginUseCaseParams params);
   Future<String> register(RegisterUseCaseParams params);
   Future<String> logout();
+  Future<String> sendOtp(SendOtpUseCaseParams params);
+  Future<String> verifyOtp(VerifyOtpUseCaseParams params);
 }
 
 class AuthRemoteDataSourceImpl
@@ -47,5 +51,21 @@ class AuthRemoteDataSourceImpl
 
       return data['message'];
     });
+  }
+
+  @override
+  Future<String> sendOtp(SendOtpUseCaseParams params) async {
+    return await handleJsonReader(() async {
+      final response = await jsonReader.read('assets/json/send_otp.json');
+      final data = jsonDecode(response);
+
+      return data['message'];
+    });
+  }
+
+  @override
+  Future<String> verifyOtp(VerifyOtpUseCaseParams params) {
+    // TODO: implement verifyOtp
+    throw UnimplementedError();
   }
 }

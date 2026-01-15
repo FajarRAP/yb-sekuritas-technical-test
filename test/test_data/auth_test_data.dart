@@ -3,6 +3,7 @@ import 'package:yb_sekuritas_technical_test/features/auth/data/model/user_model.
 import 'package:yb_sekuritas_technical_test/features/auth/domain/entities/user_entity.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/login_use_case.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/register_use_case.dart';
+import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/send_otp_use_case.dart';
 
 const tUserEntity = UserEntity(
   id: 1,
@@ -30,3 +31,9 @@ const tRegisterUseCaseParams = RegisterUseCaseParams(
 const tRegisterSuccess = 'Register successful';
 
 const tLogoutSuccess = 'User logged out successfully.';
+
+const tSendOtpUseCaseParams = SendOtpUseCaseParams(
+  email: 'fajar@example.com',
+  type: 'login',
+);
+const tSendOtpSuccess = 'Otp sent successfully';

@@ -120,4 +120,38 @@ void main() {
       },
     );
   });
+
+  group('send otp remote data sources test', () {
+    const reader = FixtureReader(domain: 'auth');
+    const params = tSendOtpUseCaseParams;
+    const resultMatcher = tSendOtpSuccess;
+
+    test('should return String when request status code is 200', () async {
+      // arrange
+      final jsonString = reader.dataSource('send_otp.json');
+      when(
+        () => mockJsonReader.read(any()),
+      ).thenAnswer((_) async => jsonString);
+
+      // act
+      final result = await dataSource.sendOtp(params);
+
+      // assert
+      expect(result, resultMatcher);
+    });
+
+    test(
+      'should throw InternalException when an unexpected error occurs',
+      () async {
+        // arrange
+        when(() => mockJsonReader.read(any())).thenThrow(tInternalException);
+
+        // act
+        final result = dataSource.sendOtp(params);
+
+        // assert
+        await expectLater(result, throwsA(isA<InternalException>()));
+      },
+    );
+  });
 }
