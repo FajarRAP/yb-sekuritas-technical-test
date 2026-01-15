@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'core/presentation/widgets/internet_status_indicator.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'service_locator.dart';
 
 void main() {
+  setupServiceLocator();
+
   runApp(const MyApp());
 }
 
