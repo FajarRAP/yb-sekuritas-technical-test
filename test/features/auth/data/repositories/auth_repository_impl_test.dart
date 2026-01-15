@@ -197,4 +197,56 @@ void main() {
       },
     );
   });
+
+  group('verify otp repository test', () {
+    const params = tVerifyOtpUseCaseParamsSuccess;
+    const resultMatcher = tVerifyOtpSuccess;
+
+    test(
+      'should return Right(String) when remote call is successful',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.verifyOtp(params),
+        ).thenAnswer((_) async => resultMatcher);
+
+        // act
+        final result = await authRepositoryImpl.verifyOtp(params);
+
+        // assert
+        expect(result, const Right(resultMatcher));
+        verify(() => mockAuthRemoteDataSource.verifyOtp(params));
+      },
+    );
+
+    test('should return Left(ServerFailure) when otp invalid', () async {
+      // arrange
+      when(
+        () => mockAuthRemoteDataSource.verifyOtp(params),
+      ).thenThrow(tServerException);
+
+      // act
+      final result = await authRepositoryImpl.verifyOtp(params);
+
+      // assert
+      expect(result, const Left(tServerFailure));
+      verify(() => mockAuthRemoteDataSource.verifyOtp(params));
+    });
+
+    test(
+      'should return Left(Failure) when data source throws InternalException',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.verifyOtp(params),
+        ).thenThrow(tInternalException);
+
+        // act
+        final result = await authRepositoryImpl.verifyOtp(params);
+        // assert
+        expect(result, const Left(tFailure));
+        verify(() => mockAuthRemoteDataSource.verifyOtp(params));
+      },
+    );
+  });
 }

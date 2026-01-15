@@ -62,8 +62,11 @@ class AuthRepositoryImpl with RepositoryHandlerMixin implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, String>> verifyOtp(VerifyOtpUseCaseParams params) {
-    // TODO: implement verifyOtp
-    throw UnimplementedError();
+  Future<Either<Failure, String>> verifyOtp(VerifyOtpUseCaseParams params) async {
+    return await handleRepositoryRequest(() async {
+      final result = await authRemoteDataSource.verifyOtp(params);
+
+      return result;
+    });
   }
 }
