@@ -1,7 +1,5 @@
 {
     "status": "success",
     "message": "Otp sent successfully",
-    "data": {
-        "otp": "12345678"
-    }
+    "data": null
 }
