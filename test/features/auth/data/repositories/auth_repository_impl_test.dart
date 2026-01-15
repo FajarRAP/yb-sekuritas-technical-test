@@ -116,4 +116,47 @@ void main() {
       },
     );
   });
+
+  group('logout repository test', () {
+    const resultMatcher = tLogoutSuccess;
+
+    test(
+      'should return Right(String) when remote call is successful',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.logout(),
+        ).thenAnswer((_) async => tLogoutSuccess);
+        when(
+          () => mockAuthLocalDataSource.clearCache(),
+        ).thenAnswer((_) async => {});
+
+        // act
+        final result = await authRepositoryImpl.logout();
+
+        // assert
+        expect(result, const Right(resultMatcher));
+        verify(() => mockAuthRemoteDataSource.logout());
+        verify(() => mockAuthLocalDataSource.clearCache());
+      },
+    );
+
+    test(
+      'should return Left(Failure) when data source throws InternalException',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.logout(),
+        ).thenThrow(tInternalException);
+
+        // act
+        final result = await authRepositoryImpl.logout();
+
+        // assert
+        expect(result, const Left(tFailure));
+        verify(() => mockAuthRemoteDataSource.logout());
+        verifyNever(() => mockAuthLocalDataSource.clearCache());
+      },
+    );
+  });
 }

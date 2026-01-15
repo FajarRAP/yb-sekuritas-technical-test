@@ -41,8 +41,12 @@ class AuthRepositoryImpl with RepositoryHandlerMixin implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, String>> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<Either<Failure, String>> logout() async {
+    return await handleRepositoryRequest(() async {
+      final result = await authRemoteDataSource.logout();
+      await authLocalDataSource.clearCache();
+
+      return result;
+    });
   }
 }
