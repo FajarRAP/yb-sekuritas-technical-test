@@ -6,6 +6,8 @@ import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/use_cases/login_use_case.dart';
 import '../../domain/use_cases/register_use_case.dart';
+import '../../domain/use_cases/send_otp_use_case.dart';
+import '../../domain/use_cases/verify_otp_use_case.dart';
 import '../data_sources/auth_local_data_source.dart';
 import '../data_sources/auth_remote_data_source.dart';
 
@@ -48,5 +50,20 @@ class AuthRepositoryImpl with RepositoryHandlerMixin implements AuthRepository {
 
       return result;
     });
+  }
+
+  @override
+  Future<Either<Failure, String>> sendOtp(SendOtpUseCaseParams params) async {
+    return await handleRepositoryRequest(() async {
+      final result = await authRemoteDataSource.sendOtp(params);
+
+      return result;
+    });
+  }
+
+  @override
+  Future<Either<Failure, String>> verifyOtp(VerifyOtpUseCaseParams params) {
+    // TODO: implement verifyOtp
+    throw UnimplementedError();
   }
 }

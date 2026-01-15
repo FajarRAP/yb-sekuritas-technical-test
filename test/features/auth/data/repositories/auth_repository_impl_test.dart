@@ -159,4 +159,42 @@ void main() {
       },
     );
   });
+
+  group('send otp repository test', () {
+    const params = tSendOtpUseCaseParams;
+    const resultMatcher = tLogoutSuccess;
+
+    test(
+      'should return Right(String) when remote call is successful',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.sendOtp(params),
+        ).thenAnswer((_) async => resultMatcher);
+
+        // act
+        final result = await authRepositoryImpl.sendOtp(params);
+
+        // assert
+        expect(result, const Right(resultMatcher));
+        verify(() => mockAuthRemoteDataSource.sendOtp(params));
+      },
+    );
+
+    test(
+      'should return Left(Failure) when data source throws InternalException',
+      () async {
+        // arrange
+        when(
+          () => mockAuthRemoteDataSource.sendOtp(params),
+        ).thenThrow(tInternalException);
+
+        // act
+        final result = await authRepositoryImpl.sendOtp(params);
+        // assert
+        expect(result, const Left(tFailure));
+        verify(() => mockAuthRemoteDataSource.sendOtp(params));
+      },
+    );
+  });
 }
