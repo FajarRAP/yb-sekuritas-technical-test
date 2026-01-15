@@ -4,6 +4,7 @@ import 'package:yb_sekuritas_technical_test/features/auth/domain/entities/user_e
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/login_use_case.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/send_otp_use_case.dart';
+import 'package:yb_sekuritas_technical_test/features/auth/domain/use_cases/verify_otp_use_case.dart';
 
 const tUserEntity = UserEntity(
   id: 1,
@@ -37,3 +38,17 @@ const tSendOtpUseCaseParams = SendOtpUseCaseParams(
   type: 'login',
 );
 const tSendOtpSuccess = 'Otp sent successfully';
+
+const tVerifyOtpUseCaseParamsSuccess = VerifyOtpUseCaseParams(
+  email: 'fajar@example.com',
+  type: 'login',
+  otp: 'AB12cd34',
+);
+const tVerifyOtpSuccess = 'OTP verified successfully';
+
+const tVerifyOtpUseCaseParamsError = VerifyOtpUseCaseParams(
+  email: 'fajar@example.com',
+  type: 'login',
+  otp: '00000000',
+);
+const tVerifyOtpError = 'Invalid OTP';

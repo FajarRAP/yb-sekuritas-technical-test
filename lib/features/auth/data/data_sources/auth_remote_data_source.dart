@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../../../core/errors/exceptions.dart';
 import '../../../../core/utils/json_reader.dart';
 import '../../../../core/utils/json_reader_handler_mixin.dart';
 import '../../domain/use_cases/login_use_case.dart';
@@ -64,8 +65,23 @@ class AuthRemoteDataSourceImpl
   }
 
   @override
-  Future<String> verifyOtp(VerifyOtpUseCaseParams params) {
-    // TODO: implement verifyOtp
-    throw UnimplementedError();
+  Future<String> verifyOtp(VerifyOtpUseCaseParams params) async {
+    return await handleJsonReader(() async {
+      if (params.otp != 'AB12cd34') {
+        final response = await jsonReader.read(
+          'assets/json/verify_otp_error.json',
+        );
+        final data = jsonDecode(response);
+
+        throw ServerException(message: data['message']);
+      }
+
+      final response = await jsonReader.read(
+        'assets/json/verify_otp_success.json',
+      );
+      final data = jsonDecode(response);
+
+      return data['message'];
+    });
   }
 }

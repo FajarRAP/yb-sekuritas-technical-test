@@ -154,4 +154,53 @@ void main() {
       },
     );
   });
+
+  group('verify otp remote data sources test', () {
+    const reader = FixtureReader(domain: 'auth');
+    const params = tVerifyOtpUseCaseParamsSuccess;
+    const resultMatcher = tVerifyOtpSuccess;
+    const paramsError = tVerifyOtpUseCaseParamsError;
+
+    test('should return String when request status code is 200', () async {
+      // arrange
+      final jsonString = reader.dataSource('verify_otp_success.json');
+      when(
+        () => mockJsonReader.read(any()),
+      ).thenAnswer((_) async => jsonString);
+
+      // act
+      final result = await dataSource.verifyOtp(params);
+
+      // assert
+      expect(result, resultMatcher);
+    });
+
+    test('should throw ServerException when otp invalid', () async {
+      // arrange
+      final jsonString = reader.dataSource('verify_otp_error.json');
+      when(
+        () => mockJsonReader.read(any()),
+      ).thenAnswer((_) async => jsonString);
+
+      // act
+      final result = dataSource.verifyOtp(paramsError);
+
+      // assert
+      await expectLater(result, throwsA(isA<ServerException>()));
+    });
+
+    test(
+      'should throw InternalException when an unexpected error occurs',
+      () async {
+        // arrange
+        when(() => mockJsonReader.read(any())).thenThrow(tInternalException);
+
+        // act
+        final result = dataSource.verifyOtp(params);
+
+        // assert
+        await expectLater(result, throwsA(isA<InternalException>()));
+      },
+    );
+  });
 }
