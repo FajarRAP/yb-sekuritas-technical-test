@@ -16,18 +16,18 @@ class BookmarkedNewsPage extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           const _AppBar(),
-          SliverPadding(
-            padding: const .symmetric(horizontal: 16, vertical: 8),
-            sliver: SliverList.separated(
-              itemBuilder: (context, index) => NewsListItem(
-                onTap: () =>
-                    context.pushNamed(Routes.newsDetail, extra: news[index]),
-                news: news[index],
-              ),
-              separatorBuilder: (context, index) => const Gap(16),
-              itemCount: news.length,
-            ),
-          ),
+          // SliverPadding(
+          //   padding: const .symmetric(horizontal: 16, vertical: 8),
+          //   sliver: SliverList.separated(
+          //     itemBuilder: (context, index) => NewsListItem(
+          //       onTap: () =>
+          //           context.pushNamed(Routes.newsDetail, extra: news[index]),
+          //       news: news[index],
+          //     ),
+          //     separatorBuilder: (context, index) => const Gap(16),
+          //     itemCount: news.length,
+          //   ),
+          // ),
         ],
       ),
     );
