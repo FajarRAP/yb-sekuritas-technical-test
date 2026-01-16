@@ -5,11 +5,15 @@ class InternetStatusIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Positioned(
+    return Positioned(
       bottom: 0,
       left: 0,
       right: 0,
-      child: Divider(height: 8, thickness: 8, color: Colors.red),
+      child: Divider(
+        height: MediaQuery.viewPaddingOf(context).bottom,
+        thickness: MediaQuery.viewPaddingOf(context).bottom,
+        color: Colors.red,
+      ),
     );
   }
 }
