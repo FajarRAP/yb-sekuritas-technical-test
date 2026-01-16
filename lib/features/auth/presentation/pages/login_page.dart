@@ -39,6 +39,12 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+
+    _cubit.login();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginCubit, LoginState>(
@@ -63,8 +69,7 @@ class _LoginPageState extends State<LoginPage> {
             padding: const .all(24),
             child: Form(
               key: _formKey,
-              child: Column(
-                crossAxisAlignment: .stretch,
+              child: ListView(
                 children: [
                   Text.rich(
                     TextSpan(
@@ -104,6 +109,7 @@ class _LoginPageState extends State<LoginPage> {
                       final isObscure = state.isObscure;
 
                       return TextFormField(
+                        onFieldSubmitted: (value) => _submit(),
                         onChanged: _cubit.passwordChanged,
                         autovalidateMode: .onUserInteraction,
                         controller: _passwordController,
@@ -124,13 +130,18 @@ class _LoginPageState extends State<LoginPage> {
                     },
                   ),
                   const Gap(16),
-                  FilledButton(
-                    onPressed: () {
-                      if (!_formKey.currentState!.validate()) return;
+                  BlocBuilder<LoginCubit, LoginState>(
+                    builder: (context, state) {
+                      final onPressed = switch (state.status) {
+                        .inProgress => null,
+                        _ => _submit,
+                      };
 
-                      _cubit.login();
+                      return FilledButton(
+                        onPressed: onPressed,
+                        child: const Text('Login'),
+                      );
                     },
-                    child: const Text('Login'),
                   ),
                   const Gap(16),
                   Text.rich(
