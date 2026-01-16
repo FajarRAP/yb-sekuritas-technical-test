@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../../common/constants/app_configs.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/usecase/use_case.dart';
 import '../../../domain/use_cases/send_otp_use_case.dart';
@@ -27,6 +28,8 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   }
 
   Future<void> sendOtp()async {
+    startCountdown();
+
     emit(state.copyWith(status: .inProgress));
 
     final params = SendOtpUseCaseParams(
@@ -68,7 +71,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   void startCountdown() {
     _timer?.cancel();
 
-    emit(state.copyWith(countdown: 180, isCountingDown: true));
+    emit(state.copyWith(countdown: AppConfigs.otpCountdown, isCountingDown: true));
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       final secondsLeft = state.countdown - 1;

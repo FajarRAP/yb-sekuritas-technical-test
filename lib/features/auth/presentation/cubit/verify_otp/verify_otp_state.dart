@@ -5,7 +5,7 @@ enum VerifyOtpStatus { initial, inProgress, success, failure }
 class VerifyOtpState extends Equatable {
   const VerifyOtpState({
     this.status = .initial,
-    this.countdown = 180,
+    this.countdown = AppConfigs.otpCountdown,
     this.isCountingDown = false,
     this.email = '',
     this.type = '',
