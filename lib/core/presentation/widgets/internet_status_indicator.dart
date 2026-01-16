@@ -5,10 +5,11 @@ class InternetStatusIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(color: Colors.red, shape: .circle),
-      width: 20,
-      height: 20,
+    return const Positioned(
+      bottom: 0,
+      left: 0,
+      right: 0,
+      child: Divider(height: 8, thickness: 8, color: Colors.red),
     );
   }
 }

@@ -23,11 +23,7 @@ class MyApp extends StatelessWidget {
           child: Stack(
             children: [
               if (child != null) child,
-              const Positioned(
-                top: 48,
-                right: 24,
-                child: InternetStatusIndicator(),
-              ),
+              const InternetStatusIndicator(),
             ],
           ),
         );
