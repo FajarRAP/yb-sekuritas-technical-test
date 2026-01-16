@@ -7,7 +7,9 @@ import '../../features/auth/presentation/cubit/register/register_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/news/domain/entities/news_entity.dart';
 import '../../features/news/presentation/pages/bookmarked_news_page.dart';
+import '../../features/news/presentation/pages/news_detail_page.dart';
 import '../../features/news/presentation/pages/news_page.dart';
 import '../../service_locator.dart';
 import '../presentation/widgets/scaffold_with_bottom_navbar.dart';
@@ -21,7 +23,7 @@ class AppRouter {
 
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/home',
+    initialLocation: '/news',
     routes: [
       _buildRouteWithCubit<LoginCubit>(
         path: '/login',
@@ -39,9 +41,18 @@ class AppRouter {
             ScaffoldWithBottomNavbar(child: child),
         routes: [
           GoRoute(
-            path: '/home',
-            name: Routes.home,
+            path: '/news',
+            name: Routes.news,
             builder: (context, state) => const NewsPage(),
+            routes: [
+              GoRoute(
+                parentNavigatorKey: _rootNavigatorKey,
+                path: 'detail',
+                name: Routes.newsDetail,
+                builder: (context, state) =>
+                    NewsDetailPage(news: state.extra as NewsEntity),
+              ),
+            ],
           ),
           GoRoute(
             path: '/bookmark',
