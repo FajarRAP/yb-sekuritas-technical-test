@@ -1,6 +1,9 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
+import 'core/presentation/cubit/internet_cubit.dart';
+import 'core/services/network_info_service.dart';
 import 'core/utils/json_reader.dart';
 import 'features/auth/data/data_sources/auth_local_data_source.dart';
 import 'features/auth/data/data_sources/auth_remote_data_source.dart';
@@ -19,7 +22,10 @@ final getIt = GetIt.instance;
 void setupServiceLocator() {
   getIt
     ..registerSingleton(const JsonReader())
-    ..registerSingleton(const FlutterSecureStorage());
+    ..registerSingleton(const FlutterSecureStorage())
+    ..registerSingleton<NetworkInfoService>(
+      NetworkInfoServiceImpl(internetConnection: InternetConnection()),
+    );
 
   getIt
     ..registerLazySingleton<AuthLocalDataSource>(
@@ -41,4 +47,6 @@ void setupServiceLocator() {
     ..registerSingleton(VerifyOtpUseCase(authRepository: getIt()))
     ..registerFactory(() => LoginCubit(loginUseCase: getIt()))
     ..registerFactory(() => RegisterCubit(registerUseCase: getIt()));
+
+  getIt.registerFactory(() => InternetCubit(networkInfoService: getIt()));
 }
