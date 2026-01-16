@@ -68,7 +68,12 @@ class NewsDetailPage extends StatelessWidget {
                 width: .infinity,
                 height: 250,
                 decoration: BoxDecoration(color: Colors.grey.shade200),
-                child: Image.network(news.thumbnailUrl, fit: .cover),
+                child: Image.network(
+                  news.thumbnailUrl ?? '',
+                  fit: .cover,
+                  errorBuilder: (context, error, stackTrace) =>
+                      Container(color: Colors.grey.shade200),
+                ),
               ),
             ),
           ),
@@ -78,7 +83,7 @@ class NewsDetailPage extends StatelessWidget {
           const Gap(16),
           // Content
           Text(
-            news.content,
+            news.contentDisplay,
             style: context.textTheme.bodyLarge?.copyWith(
               color: Colors.grey.shade800,
             ),
@@ -88,7 +93,7 @@ class NewsDetailPage extends StatelessWidget {
             onPressed: () async {
               final url = Uri.parse(news.url);
               final result = await launchUrl(url, mode: .externalApplication);
-              
+
               if (!result && context.mounted) {
                 context.showSnackBar(message: 'Could not launch URL');
               }
