@@ -21,6 +21,8 @@ class NewsEntity extends Equatable {
   final String url;
   final DateTime publishedAt;
 
+  String get initials => source.isNotEmpty ? source[0].toUpperCase() : 'N';
+
   @override
   List<Object?> get props => [
     source,
