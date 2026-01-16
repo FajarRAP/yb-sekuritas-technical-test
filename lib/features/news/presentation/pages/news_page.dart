@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../common/constants/app_constants.dart';
+import '../../../../core/router/routes_name.dart';
 import '../../../../core/utils/extensions.dart';
 import '../../domain/entities/news_entity.dart';
 import '../widgets/news_list_item.dart';
@@ -33,41 +35,42 @@ class NewsPage extends StatelessWidget {
       child: Scaffold(
         body: SafeArea(
           child: NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverAppBar(
-                  pinned: true,
-                  floating: true,
-                  snap: true,
-                  elevation: 0,
-                  backgroundColor: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  title: TextFormField(
-                    decoration: const InputDecoration(
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
-                    ),
-                  ),
-                  bottom: TabBar(
-                    onTap: (index) {},
-                    isScrollable: true,
-                    tabAlignment: .start,
-                    indicatorColor: context.colorScheme.primary,
-                    unselectedLabelColor: Colors.grey,
-                    dividerColor: Colors.transparent,
-                    tabs: AppConstants.newsCategories
-                        .map((category) => Tab(text: category))
-                        .toList(),
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverAppBar(
+                pinned: true,
+                floating: true,
+                snap: true,
+                elevation: 0,
+                backgroundColor: Colors.white,
+                surfaceTintColor: Colors.white,
+                title: TextFormField(
+                  decoration: const InputDecoration(
+                    hintText: 'Search',
+                    prefixIcon: Icon(Icons.search),
                   ),
                 ),
-              ];
-            },
-
+                bottom: TabBar(
+                  onTap: (index) {},
+                  isScrollable: true,
+                  tabAlignment: .start,
+                  indicatorColor: context.colorScheme.primary,
+                  unselectedLabelColor: Colors.grey,
+                  dividerColor: Colors.transparent,
+                  tabs: AppConstants.newsCategories
+                      .map((category) => Tab(text: category))
+                      .toList(),
+                ),
+              ),
+            ],
             body: ListView.separated(
               padding: const .all(16),
               itemCount: news.length,
               separatorBuilder: (context, index) => const Gap(16),
-              itemBuilder: (context, index) => NewsListItem(news: news[index]),
+              itemBuilder: (context, index) => NewsListItem(
+                onTap: () =>
+                    context.goNamed(Routes.newsDetail, extra: news[index]),
+                news: news[index],
+              ),
             ),
           ),
         ),
