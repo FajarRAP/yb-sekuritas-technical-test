@@ -5,6 +5,7 @@ enum VerifyOtpStatus { initial, inProgress, success, failure }
 class VerifyOtpState extends Equatable {
   const VerifyOtpState({
     this.status = .initial,
+    this.sendStatus = .initial,
     this.countdown = AppConfigs.otpCountdown,
     this.isCountingDown = false,
     this.email = '',
@@ -16,6 +17,7 @@ class VerifyOtpState extends Equatable {
 
   // Status
   final VerifyOtpStatus status;
+  final VerifyOtpStatus sendStatus;
 
   // State Properties
   final int countdown;
@@ -32,6 +34,7 @@ class VerifyOtpState extends Equatable {
 
   VerifyOtpState copyWith({
     VerifyOtpStatus? status,
+    VerifyOtpStatus? sendStatus,
     int? countdown,
     bool? isCountingDown,
     String? email,
@@ -42,6 +45,7 @@ class VerifyOtpState extends Equatable {
   }) {
     return VerifyOtpState(
       status: status ?? this.status,
+      sendStatus: sendStatus ?? this.sendStatus,
       countdown: countdown ?? this.countdown,
       isCountingDown: isCountingDown ?? this.isCountingDown,
       email: email ?? this.email,
@@ -55,6 +59,7 @@ class VerifyOtpState extends Equatable {
   @override
   List<Object?> get props => [
     status,
+    sendStatus,
     countdown,
     isCountingDown,
     email,

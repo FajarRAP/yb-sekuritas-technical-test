@@ -27,20 +27,17 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
     emit(state.copyWith(email: email, type: type));
   }
 
-  Future<void> sendOtp()async {
+  Future<void> sendOtp() async {
     startCountdown();
 
-    emit(state.copyWith(status: .inProgress));
+    emit(state.copyWith(sendStatus: .inProgress));
 
-    final params = SendOtpUseCaseParams(
-      email: state.email,
-      type: state.type,
-    );
+    final params = SendOtpUseCaseParams(email: state.email, type: state.type);
     final result = await _sendOtpUseCase(params);
 
     result.fold(
-      (failure) => emit(state.copyWith(status: .failure, failure: failure)),
-      (message) => emit(state.copyWith(status: .success, message: message)),
+      (failure) => emit(state.copyWith(sendStatus: .failure, failure: failure)),
+      (message) => emit(state.copyWith(sendStatus: .success, message: message)),
     );
   }
 
@@ -71,7 +68,9 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   void startCountdown() {
     _timer?.cancel();
 
-    emit(state.copyWith(countdown: AppConfigs.otpCountdown, isCountingDown: true));
+    emit(
+      state.copyWith(countdown: AppConfigs.otpCountdown, isCountingDown: true),
+    );
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       final secondsLeft = state.countdown - 1;
