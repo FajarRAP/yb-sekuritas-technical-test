@@ -9,4 +9,6 @@ class AppConfigs {
 
   static const connectionTimeout = int.fromEnvironment('CONNECTION_TIMEOUT');
   static const receiveTimeout = int.fromEnvironment('RECEIVE_TIMEOUT');
+
+  static const otpCountdown = 180;
 }
