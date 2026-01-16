@@ -10,6 +10,7 @@ import '../../features/auth/presentation/pages/otp_page.dart';
 import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/news/domain/entities/news_entity.dart';
+import '../../features/news/presentation/cubit/news_list/news_list_cubit.dart';
 import '../../features/news/presentation/pages/bookmarked_news_page.dart';
 import '../../features/news/presentation/pages/news_detail_page.dart';
 import '../../features/news/presentation/pages/news_page.dart';
@@ -54,10 +55,10 @@ class AppRouter {
         builder: (context, state, child) =>
             ScaffoldWithBottomNavbar(child: child),
         routes: [
-          GoRoute(
+          _buildRouteWithCubit<NewsListCubit>(
             path: '/news',
             name: Routes.news,
-            builder: (context, state) => const NewsPage(),
+            child: (state) => const NewsPage(),
             routes: [
               GoRoute(
                 parentNavigatorKey: _rootNavigatorKey,
