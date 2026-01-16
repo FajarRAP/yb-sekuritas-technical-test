@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/utils/extensions.dart';
 import '../../domain/entities/news_entity.dart';
@@ -81,6 +82,25 @@ class NewsDetailPage extends StatelessWidget {
             style: context.textTheme.bodyLarge?.copyWith(
               color: Colors.grey.shade800,
             ),
+          ),
+          const Gap(24),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final url = Uri.parse(news.url);
+              final result = await launchUrl(url, mode: .externalApplication);
+              
+              if (!result && context.mounted) {
+                context.showSnackBar(message: 'Could not launch URL');
+              }
+            },
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Read Full Article'),
+          ),
+          const Gap(8),
+          Text(
+            'You will be redirected to ${news.source}',
+            style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
+            textAlign: .center,
           ),
           const Gap(100),
         ],
