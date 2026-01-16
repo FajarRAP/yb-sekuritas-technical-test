@@ -24,6 +24,7 @@ dependencies:
   hive_ce: ^2.17.0
   intl: ^0.20.2
   mocktail: ^1.0.4
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
