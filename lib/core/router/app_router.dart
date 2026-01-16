@@ -5,8 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/cubit/login/login_cubit.dart';
 import '../../features/auth/presentation/cubit/register/register_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/news/presentation/pages/bookmarked_news_page.dart';
+import '../../features/news/presentation/pages/news_page.dart';
 import '../../service_locator.dart';
+import '../presentation/widgets/scaffold_with_bottom_navbar.dart';
 import 'routes_name.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -17,7 +21,7 @@ class AppRouter {
 
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/login',
+    initialLocation: '/home',
     routes: [
       _buildRouteWithCubit<LoginCubit>(
         path: '/login',
@@ -28,6 +32,28 @@ class AppRouter {
         path: '/register',
         name: Routes.register,
         child: (state) => const RegisterPage(),
+      ),
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (context, state, child) =>
+            ScaffoldWithBottomNavbar(child: child),
+        routes: [
+          GoRoute(
+            path: '/home',
+            name: Routes.home,
+            builder: (context, state) => const NewsPage(),
+          ),
+          GoRoute(
+            path: '/bookmark',
+            name: Routes.bookmark,
+            builder: (context, state) => const BookmarkedNewsPage(),
+          ),
+          GoRoute(
+            path: '/profile',
+            name: Routes.profile,
+            builder: (context, state) => const ProfilePage(),
+          ),
+        ],
       ),
     ],
   );
