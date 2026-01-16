@@ -1,7 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
+import 'common/constants/app_configs.dart';
 import 'core/presentation/cubit/internet_cubit.dart';
 import 'core/services/network_info_service.dart';
 import 'core/utils/json_reader.dart';
@@ -17,6 +19,11 @@ import 'features/auth/domain/use_cases/verify_otp_use_case.dart';
 import 'features/auth/presentation/cubit/login/login_cubit.dart';
 import 'features/auth/presentation/cubit/register/register_cubit.dart';
 import 'features/auth/presentation/cubit/verify_otp/verify_otp_cubit.dart';
+import 'features/news/data/data_sources/news_remote_data_source.dart';
+import 'features/news/data/repositories/news_repository_impl.dart';
+import 'features/news/domain/repositories/news_repository.dart';
+import 'features/news/domain/use_cases/fetch_news_use_case.dart';
+import 'features/news/presentation/cubit/news_list/news_list_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -28,6 +35,7 @@ void setupServiceLocator() {
       NetworkInfoServiceImpl(internetConnection: InternetConnection()),
     );
 
+  // Auth Feature
   getIt
     ..registerLazySingleton<AuthLocalDataSource>(
       () => AuthLocalDataSourceImpl(secureStorage: getIt()),
@@ -51,6 +59,29 @@ void setupServiceLocator() {
     ..registerFactory(
       () => VerifyOtpCubit(sendOtpUseCase: getIt(), verifyOtpUseCase: getIt()),
     );
+
+  // News Feature
+  getIt
+    ..registerLazySingleton<NewsRemoteDataSource>(
+      () => NewsRemoteDataSourceImpl(
+        dio: Dio(
+          BaseOptions(
+            baseUrl: AppConfigs.newsApiUrl,
+            connectTimeout: const Duration(
+              milliseconds: AppConfigs.connectionTimeout,
+            ),
+            receiveTimeout: const Duration(
+              milliseconds: AppConfigs.receiveTimeout,
+            ),
+          ),
+        ),
+      ),
+    )
+    ..registerLazySingleton<NewsRepository>(
+      () => NewsRepositoryImpl(newsRemoteDataSource: getIt()),
+    )
+    ..registerSingleton(FetchNewsUseCase(newsRepository: getIt()))
+    ..registerFactory(() => NewsListCubit(fetchNewsUseCase: getIt()));
 
   getIt.registerFactory(() => InternetCubit(networkInfoService: getIt()));
 }
