@@ -16,6 +16,7 @@ import 'features/auth/domain/use_cases/send_otp_use_case.dart';
 import 'features/auth/domain/use_cases/verify_otp_use_case.dart';
 import 'features/auth/presentation/cubit/login/login_cubit.dart';
 import 'features/auth/presentation/cubit/register/register_cubit.dart';
+import 'features/auth/presentation/cubit/verify_otp/verify_otp_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -46,7 +47,10 @@ void setupServiceLocator() {
     ..registerSingleton(SendOtpUseCase(authRepository: getIt()))
     ..registerSingleton(VerifyOtpUseCase(authRepository: getIt()))
     ..registerFactory(() => LoginCubit(loginUseCase: getIt()))
-    ..registerFactory(() => RegisterCubit(registerUseCase: getIt()));
+    ..registerFactory(() => RegisterCubit(registerUseCase: getIt()))
+    ..registerFactory(
+      () => VerifyOtpCubit(sendOtpUseCase: getIt(), verifyOtpUseCase: getIt()),
+    );
 
   getIt.registerFactory(() => InternetCubit(networkInfoService: getIt()));
 }
