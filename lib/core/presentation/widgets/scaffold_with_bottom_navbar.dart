@@ -53,7 +53,7 @@ class ScaffoldWithBottomNavbar extends StatelessWidget {
   int _calculateSelectedIndex(BuildContext context) {
     final path = GoRouterState.of(context).uri.path;
 
-    if (path.startsWith('/${Routes.home}')) return 0;
+    if (path.startsWith('/${Routes.news}')) return 0;
     if (path.startsWith('/${Routes.bookmark}')) return 1;
     if (path.startsWith('/${Routes.profile}')) return 2;
 
@@ -61,7 +61,7 @@ class ScaffoldWithBottomNavbar extends StatelessWidget {
   }
 
   void _onItemTapped(int index, BuildContext context) => switch (index) {
-    0 => context.goNamed(Routes.home),
+    0 => context.goNamed(Routes.news),
     1 => context.goNamed(Routes.bookmark),
     2 => context.goNamed(Routes.profile),
     _ => null,
