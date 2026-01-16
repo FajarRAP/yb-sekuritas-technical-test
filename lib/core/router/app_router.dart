@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/cubit/login/login_cubit.dart';
 import '../../features/auth/presentation/cubit/register/register_cubit.dart';
+import '../../features/auth/presentation/cubit/verify_otp/verify_otp_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/otp_page.dart';
 import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/news/domain/entities/news_entity.dart';
@@ -13,6 +15,7 @@ import '../../features/news/presentation/pages/news_detail_page.dart';
 import '../../features/news/presentation/pages/news_page.dart';
 import '../../service_locator.dart';
 import '../presentation/widgets/scaffold_with_bottom_navbar.dart';
+import '../utils/typedefs.dart';
 import 'routes_name.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -23,7 +26,7 @@ class AppRouter {
 
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/news',
+    initialLocation: '/login',
     routes: [
       _buildRouteWithCubit<LoginCubit>(
         path: '/login',
@@ -34,6 +37,17 @@ class AppRouter {
         path: '/register',
         name: Routes.register,
         child: (state) => const RegisterPage(),
+      ),
+      _buildRouteWithCubit<VerifyOtpCubit>(
+        path: '/otp',
+        name: Routes.otp,
+        child: (state) {
+          final extras = state.extra as JsonMap;
+          final email = extras['email'] as String;
+          final type = extras['type'] as String;
+
+          return OtpPage(email: email, type: type);
+        },
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
