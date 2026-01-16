@@ -14,7 +14,6 @@ class NewsListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const .symmetric(horizontal: 24),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: .circular(12)),
       clipBehavior: .antiAlias,
