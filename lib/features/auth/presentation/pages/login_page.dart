@@ -57,10 +57,15 @@ class _LoginPageState extends State<LoginPage> {
         }
 
         if (state.status == .success) {
-          context.showSnackBar(
-            message: state.message!,
-            backgroundColor: context.colorScheme.primary,
-          );
+          context
+            ..showSnackBar(
+              message: state.message!,
+              backgroundColor: context.colorScheme.primary,
+            )
+            ..pushNamed(
+              Routes.otp,
+              extra: {'email': _emailController.text, 'type': 'login'},
+            );
         }
       },
       child: Scaffold(
