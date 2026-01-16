@@ -29,7 +29,17 @@ class NewsListItem extends StatelessWidget {
                 decoration: BoxDecoration(borderRadius: .circular(8)),
                 width: 100,
                 height: 100,
-                child: Image.network(news.thumbnailUrl, fit: .cover),
+                child: Image.network(
+                  news.thumbnailUrl ?? '',
+                  fit: .cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: Colors.grey.shade200,
+                    child: Icon(
+                      Icons.broken_image_rounded,
+                      color: Colors.grey.shade400,
+                    ),
+                  ),
+                ),
               ),
               const Gap(12),
               Expanded(
@@ -48,7 +58,7 @@ class NewsListItem extends StatelessWidget {
                     ),
                     const Gap(4),
                     Text(
-                      news.description,
+                      news.descriptionDisplay,
                       style: context.textTheme.bodySmall?.copyWith(
                         color: Colors.grey.shade600,
                       ),
