@@ -68,7 +68,7 @@ class NewsPage extends StatelessWidget {
               separatorBuilder: (context, index) => const Gap(16),
               itemBuilder: (context, index) => NewsListItem(
                 onTap: () =>
-                    context.goNamed(Routes.newsDetail, extra: news[index]),
+                    context.pushNamed(Routes.newsDetail, extra: news[index]),
                 news: news[index],
               ),
             ),
